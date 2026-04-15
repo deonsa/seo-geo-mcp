@@ -1,0 +1,291 @@
+{
+  "site": {
+    "name": "IELTS Tutor",
+    "baseUrl": "https://ieltstutor.ai",
+    "defaultLocale": "en",
+    "title": {
+      "default": "IELTS Tutor",
+      "template": "%s | IELTS Tutor"
+    },
+    "description": "Prepare for IELTS with AI-powered practice tests. Master Listening, Reading, Writing, and Speaking skills with instant feedback, mock tests, and personalized coaching.",
+    "keywords": [
+      "IELTS",
+      "IELTS preparation",
+      "IELTS practice test",
+      "IELTS speaking",
+      "IELTS writing",
+      "IELTS listening",
+      "IELTS reading",
+      "IELTS mock test",
+      "AI tutor"
+    ]
+  },
+  "organization": {
+    "name": "IELTS Tutor",
+    "url": "https://ieltstutor.ai",
+    "sameAs": []
+  },
+  "search": {
+    "enabled": false
+  },
+  "routes": [
+    {
+      "path": "/",
+      "name": "Home",
+      "type": "website",
+      "index": true,
+      "priority": 1,
+      "changeFrequency": "weekly",
+      "description": "Homepage for IELTS Tutor, an AI-assisted IELTS preparation platform."
+    },
+    {
+      "path": "/pricing",
+      "name": "Pricing",
+      "type": "page",
+      "index": true,
+      "priority": 0.9,
+      "changeFrequency": "monthly",
+      "description": "Pricing, free trial, and premium plans for IELTS Tutor."
+    },
+    {
+      "path": "/about",
+      "name": "About",
+      "type": "page",
+      "index": true,
+      "priority": 0.8,
+      "changeFrequency": "monthly",
+      "description": "About IELTS Tutor and its approach to IELTS preparation."
+    },
+    {
+      "path": "/contact",
+      "name": "Contact",
+      "type": "page",
+      "index": true,
+      "priority": 0.7,
+      "changeFrequency": "monthly",
+      "description": "Support and contact page for IELTS Tutor."
+    },
+    {
+      "path": "/blog",
+      "name": "Blog",
+      "type": "docs",
+      "index": true,
+      "priority": 0.8,
+      "changeFrequency": "weekly",
+      "description": "IELTS Tutor blog with study guides, tips, and strategies."
+    },
+    {
+      "path": "/how-our-ai-works",
+      "name": "How Our AI Works",
+      "type": "page",
+      "index": true,
+      "priority": 0.7,
+      "changeFrequency": "monthly",
+      "description": "Explains how IELTS Tutor uses AI feedback and where its limits are."
+    },
+    {
+      "path": "/ielts-online-test",
+      "name": "IELTS Online Test",
+      "type": "page",
+      "index": true,
+      "priority": 0.9,
+      "changeFrequency": "weekly",
+      "description": "IELTS online test landing page with AI band estimate and study plan."
+    },
+    {
+      "path": "/ielts-mock-test",
+      "name": "IELTS Mock Test",
+      "type": "page",
+      "index": true,
+      "priority": 0.9,
+      "changeFrequency": "weekly",
+      "description": "Timed IELTS mock test landing page with AI feedback."
+    },
+    {
+      "path": "/ielts-listening-practice-test",
+      "name": "IELTS Listening Practice Test",
+      "type": "page",
+      "index": true,
+      "priority": 0.9,
+      "changeFrequency": "weekly",
+      "description": "IELTS listening practice test landing page."
+    },
+    {
+      "path": "/ielts-reading-practice-test",
+      "name": "IELTS Reading Practice Test",
+      "type": "page",
+      "index": true,
+      "priority": 0.9,
+      "changeFrequency": "weekly",
+      "description": "IELTS reading practice test landing page."
+    },
+    {
+      "path": "/ielts-writing-task-1",
+      "name": "IELTS Writing Task 1",
+      "type": "page",
+      "index": true,
+      "priority": 0.9,
+      "changeFrequency": "weekly",
+      "description": "IELTS Writing Task 1 landing page with AI feedback."
+    },
+    {
+      "path": "/ielts-writing-task-2",
+      "name": "IELTS Writing Task 2",
+      "type": "page",
+      "index": true,
+      "priority": 0.9,
+      "changeFrequency": "weekly",
+      "description": "IELTS Writing Task 2 landing page with AI essay feedback."
+    },
+    {
+      "path": "/ielts-speaking-test-practice",
+      "name": "IELTS Speaking Test Practice",
+      "type": "page",
+      "index": true,
+      "priority": 0.9,
+      "changeFrequency": "weekly",
+      "description": "IELTS speaking practice landing page with AI examiner guidance."
+    },
+    {
+      "path": "/terms",
+      "name": "Terms",
+      "type": "page",
+      "index": true,
+      "priority": 0.5,
+      "changeFrequency": "yearly",
+      "description": "Terms of service for IELTS Tutor."
+    },
+    {
+      "path": "/privacy",
+      "name": "Privacy",
+      "type": "page",
+      "index": true,
+      "priority": 0.5,
+      "changeFrequency": "yearly",
+      "description": "Privacy policy for IELTS Tutor."
+    },
+    {
+      "path": "/cookie",
+      "name": "Cookie",
+      "type": "page",
+      "index": true,
+      "priority": 0.4,
+      "changeFrequency": "yearly",
+      "description": "Cookie policy for IELTS Tutor."
+    },
+    {
+      "path": "/refund",
+      "name": "Refund",
+      "type": "page",
+      "index": true,
+      "priority": 0.4,
+      "changeFrequency": "yearly",
+      "description": "Refund policy for IELTS Tutor."
+    },
+    {
+      "path": "/blog/complete-ielts-guide-beginners",
+      "name": "Complete IELTS Guide for Beginners",
+      "type": "article",
+      "index": true,
+      "priority": 0.6,
+      "changeFrequency": "weekly"
+    },
+    {
+      "path": "/blog/ace-ielts-listening-5-must-know-tips",
+      "name": "Ace IELTS Listening: 5 Must-Know Tips",
+      "type": "article",
+      "index": true,
+      "priority": 0.6,
+      "changeFrequency": "weekly"
+    },
+    {
+      "path": "/blog/category/listening",
+      "name": "Listening Category",
+      "type": "category",
+      "index": true,
+      "priority": 0.5,
+      "changeFrequency": "weekly"
+    },
+    {
+      "path": "/blog/category/speaking",
+      "name": "Speaking Category",
+      "type": "category",
+      "index": true,
+      "priority": 0.5,
+      "changeFrequency": "weekly"
+    },
+    {
+      "path": "/blog/tag/ielts-tips",
+      "name": "IELTS Tips Tag",
+      "type": "tag",
+      "index": true,
+      "priority": 0.4,
+      "changeFrequency": "weekly"
+    },
+    {
+      "path": "/blog/tag/writing",
+      "name": "Writing Tag",
+      "type": "tag",
+      "index": true,
+      "priority": 0.4,
+      "changeFrequency": "weekly"
+    }
+  ],
+  "robots": {
+    "userAgent": "*",
+    "allow": [
+      "/"
+    ],
+    "disallow": [
+      "/src/",
+      "/*.map$"
+    ],
+    "crawlDelay": 1,
+    "additionalSitemaps": [
+      "https://ieltstutor.ai/image-sitemap.xml"
+    ]
+  },
+  "llms": {
+    "summary": "IELTS Tutor is an independent IELTS preparation platform with AI-assisted practice for writing, speaking, reading, and listening.",
+    "notes": [
+      "IELTS Tutor is not affiliated with, endorsed by, or connected to the British Council, IDP: IELTS Australia, or Cambridge Assessment English.",
+      "Public site guidance is published under the IELTS Tutor Editorial Team.",
+      "AI feedback is educational guidance, not an official IELTS score report.",
+      "For support or corrections, contact support@ieltstutor.ai."
+    ],
+    "sections": [
+      {
+        "name": "Primary Pages",
+        "paths": [
+          "/",
+          "/pricing",
+          "/about",
+          "/contact",
+          "/blog",
+          "/how-our-ai-works"
+        ]
+      },
+      {
+        "name": "Keyword Landing Pages",
+        "paths": [
+          "/ielts-online-test",
+          "/ielts-mock-test",
+          "/ielts-listening-practice-test",
+          "/ielts-reading-practice-test",
+          "/ielts-writing-task-1",
+          "/ielts-writing-task-2",
+          "/ielts-speaking-test-practice"
+        ]
+      },
+      {
+        "name": "Policies",
+        "paths": [
+          "/privacy",
+          "/terms",
+          "/cookie",
+          "/refund"
+        ]
+      }
+    ]
+  }
+}

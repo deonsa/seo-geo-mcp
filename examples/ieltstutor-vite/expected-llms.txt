@@ -1,0 +1,33 @@
+# IELTS Tutor
+https://ieltstutor.ai
+
+> IELTS Tutor is an independent IELTS preparation platform with AI-assisted practice for writing, speaking, reading, and listening.
+
+## Important Notes
+- IELTS Tutor is not affiliated with, endorsed by, or connected to the British Council, IDP: IELTS Australia, or Cambridge Assessment English.
+- Public site guidance is published under the IELTS Tutor Editorial Team.
+- AI feedback is educational guidance, not an official IELTS score report.
+- For support or corrections, contact support@ieltstutor.ai.
+
+## Primary Pages
+- /: Home
+- /pricing: Pricing
+- /about: About
+- /contact: Contact
+- /blog: Blog
+- /how-our-ai-works: How Our AI Works
+
+## Keyword Landing Pages
+- /ielts-online-test: IELTS Online Test
+- /ielts-mock-test: IELTS Mock Test
+- /ielts-listening-practice-test: IELTS Listening Practice Test
+- /ielts-reading-practice-test: IELTS Reading Practice Test
+- /ielts-writing-task-1: IELTS Writing Task 1
+- /ielts-writing-task-2: IELTS Writing Task 2
+- /ielts-speaking-test-practice: IELTS Speaking Test Practice
+
+## Policies
+- /privacy: Privacy
+- /terms: Terms
+- /cookie: Cookie
+- /refund: Refund

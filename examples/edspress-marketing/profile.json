@@ -1,0 +1,103 @@
+{
+  "site": {
+    "name": "Edspress",
+    "baseUrl": "https://edspress.com",
+    "defaultLocale": "en",
+    "title": {
+      "default": "Edspress — Coming June 1, 2026",
+      "template": "%s | Edspress"
+    },
+    "description": "Edspress helps teachers prep in minutes, students get help on their actual classwork, and schools run with consistency. Launching June 1, 2026.",
+    "keywords": [
+      "teacher workspace",
+      "instructional intelligence",
+      "AI for teachers",
+      "lesson preparation",
+      "classroom workflow"
+    ]
+  },
+  "organization": {
+    "name": "Edspress",
+    "url": "https://edspress.com",
+    "logo": "https://edspress.com/logo.png",
+    "sameAs": []
+  },
+  "search": {
+    "enabled": false
+  },
+  "routes": [
+    {
+      "path": "/",
+      "name": "Home",
+      "type": "website",
+      "index": true,
+      "priority": 1,
+      "changeFrequency": "weekly",
+      "description": "Landing page for Edspress, the teacher-first instructional intelligence workspace."
+    },
+    {
+      "path": "/about",
+      "name": "About",
+      "type": "page",
+      "index": true,
+      "priority": 0.8,
+      "changeFrequency": "monthly",
+      "description": "About Edspress and its mission."
+    },
+    {
+      "path": "/privacy",
+      "name": "Privacy",
+      "type": "page",
+      "index": true,
+      "priority": 0.4,
+      "changeFrequency": "yearly",
+      "description": "Privacy policy for Edspress."
+    },
+    {
+      "path": "/terms",
+      "name": "Terms",
+      "type": "page",
+      "index": true,
+      "priority": 0.4,
+      "changeFrequency": "yearly",
+      "description": "Terms of service for Edspress."
+    },
+    {
+      "path": "/preview",
+      "name": "Preview",
+      "type": "page",
+      "index": false,
+      "priority": 0.2,
+      "changeFrequency": "never",
+      "description": "Internal preview surface not intended for search indexing."
+    }
+  ],
+  "robots": {
+    "userAgent": "*",
+    "allow": [
+      "/"
+    ],
+    "disallow": [],
+    "additionalSitemaps": []
+  },
+  "llms": {
+    "summary": "Edspress is a teacher-first instructional intelligence workspace that helps classroom teachers prepare, adapt, and publish materials quickly.",
+    "notes": [],
+    "sections": [
+      {
+        "name": "Primary Pages",
+        "paths": [
+          "/",
+          "/about"
+        ]
+      },
+      {
+        "name": "Policies",
+        "paths": [
+          "/privacy",
+          "/terms"
+        ]
+      }
+    ]
+  }
+}

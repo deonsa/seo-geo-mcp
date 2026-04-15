@@ -1,0 +1,12 @@
+# Edspress
+https://edspress.com
+
+> Edspress is a teacher-first instructional intelligence workspace that helps classroom teachers prepare, adapt, and publish materials quickly.
+
+## Primary Pages
+- /: Home
+- /about: About
+
+## Policies
+- /privacy: Privacy
+- /terms: Terms
