@@ -1,7 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /src/
-Disallow: /*.map$
-Crawl-delay: 1
-Sitemap: https://ieltstutor.ai/sitemap.xml
-Sitemap: https://ieltstutor.ai/image-sitemap.xml

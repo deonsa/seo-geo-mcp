@@ -1,5 +1,5 @@
 # @deonsa/seo-geo-core
 
-Shared SEO and GEO utilities for Edspress and IELTS Tutor.
+Framework-agnostic SEO and GEO utilities for validating site profiles and generating discovery artifacts.
 
-This package is published privately through GitHub Packages.
+This package is published through GitHub Packages.
