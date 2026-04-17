@@ -3,7 +3,7 @@ import {
   buildRobotsTxt,
   buildSitemapXml,
   parseSiteProfile,
-} from "@deonsa/seo-geo-core";
+} from "../../../../packages/core/src/index.js";
 import { ZodError, z } from "zod";
 
 const GenerateRequestSchema = z.object({

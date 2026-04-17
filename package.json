@@ -11,8 +11,16 @@
     "lint": "pnpm -r lint",
     "typecheck": "pnpm -r typecheck",
     "dev:mcp": "pnpm --filter @deonsa/seo-geo-mcp-server dev",
-    "install:opencode": "node ./scripts/install-opencode.mjs",
-    "uninstall:opencode": "node ./scripts/uninstall-opencode.mjs"
+    "install:agents": "node ./scripts/install-packages.mjs agents",
+    "install:claude": "node ./scripts/install-packages.mjs claude",
+    "install:opencode": "node ./scripts/install-packages.mjs opencode",
+    "install:all": "node ./scripts/install-packages.mjs all",
+    "install:cursor": "node ./scripts/install-instruction-packages.mjs cursor",
+    "install:copilot": "node ./scripts/install-instruction-packages.mjs copilot",
+    "uninstall:agents": "node ./scripts/uninstall-packages.mjs agents",
+    "uninstall:claude": "node ./scripts/uninstall-packages.mjs claude",
+    "uninstall:opencode": "node ./scripts/uninstall-packages.mjs opencode",
+    "uninstall:all": "node ./scripts/uninstall-packages.mjs all"
   },
   "devDependencies": {
     "@types/node": "^24.12.0",

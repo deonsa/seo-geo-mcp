@@ -12,7 +12,7 @@ It contains:
 
 - a framework-agnostic core package
 - an MCP server that exposes the core as tools
-- an OpenCode skill source that points people to the generated outputs instead of hand-writing them
+- editor and agent instruction packages for OpenCode, Claude Code, Cursor, Continue, and GitHub Copilot
 
 ## What This Repo Is For
 
@@ -93,9 +93,21 @@ Tools:
 
 ### `skills/seo-geo-mcp`
 
-The OpenCode skill source used by the install scripts.
+The canonical skill source used by the install scripts.
 
 The skill tells agents to validate a profile before generating discovery files and to treat the MCP output as the source of truth.
+
+### Editor and Platform Packages
+
+This repo also includes checked-in instruction packages for common editor and agent ecosystems:
+
+- `AGENTS.md`
+- `CLAUDE.md`
+- `.github/copilot-instructions.md`
+- `.cursor/rules/seo-geo-mcp.mdc`
+- `.continue/rules/seo-geo-mcp.md`
+
+For packaging or publishing, the `install:cursor` and `install:copilot` scripts copy the source instruction files into `dist/instructions/` while preserving their expected folder shapes.
 
 ## Quick Start
 
@@ -204,7 +216,7 @@ Important behavior:
 ├── packages/collectors   # Crawl, parsing, and repo inspection
 ├── packages/connectors   # External signal ingestion
 ├── skills/seo-geo-mcp    # Skill source copied by install scripts
-├── scripts               # OpenCode install/uninstall helpers
+├── scripts               # Skill install/uninstall helpers
 └── docs                  # Architecture notes and tool contracts
 ```
 
@@ -217,8 +229,16 @@ From the repo root:
 - `pnpm lint` - run TypeScript checks for all packages
 - `pnpm typecheck` - alias for workspace type checking
 - `pnpm dev:mcp` - run the MCP server in watch mode
-- `pnpm install:opencode` - install the skill and register the MCP server in OpenCode
-- `pnpm uninstall:opencode` - remove the skill and unregister the MCP server from OpenCode
+- `pnpm install:agents` - install the skill into `~/.agents/skills`
+- `pnpm install:claude` - install the skill into `~/.claude/skills`
+- `pnpm install:opencode` - install the skill into OpenCode-compatible locations and register the MCP server
+- `pnpm install:all` - install every supported global skill location
+- `pnpm install:cursor` - package the Cursor rule into `dist/instructions/cursor/.cursor/rules/seo-geo-mcp.mdc`
+- `pnpm install:copilot` - package the Copilot instructions into `dist/instructions/copilot/.github/copilot-instructions.md`
+- `pnpm uninstall:agents` - remove the `~/.agents/skills` copy
+- `pnpm uninstall:claude` - remove the `~/.claude/skills` copy
+- `pnpm uninstall:opencode` - remove the OpenCode-compatible copies and unregister the MCP server
+- `pnpm uninstall:all` - remove every supported global skill location
 
 ## Publishing and Consumption
 

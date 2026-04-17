@@ -1,4 +1,4 @@
-import type { ConnectorSignal } from "@deonsa/seo-geo-core";
+import type { ConnectorSignal } from "../../core/src/index.js";
 
 type SearchConsoleRow = {
   keys?: string[];

@@ -4,9 +4,16 @@ import {
   runPageAudit,
   runRepoAudit,
   runSiteAudit,
-} from "@deonsa/seo-geo-core";
-import { crawlSite, extractPageSnapshotFromHtml, inspectRepo } from "@deonsa/seo-geo-collectors";
-import { fetchAnalyticsSignals, fetchSearchConsoleSignals } from "@deonsa/seo-geo-connectors";
+} from "../../../../packages/core/src/index.js";
+import type {
+  AuditTarget,
+  ConnectorSignal,
+  PageSnapshot,
+  RemediationPlan,
+  SiteAuditResult,
+} from "../../../../packages/core/src/index.js";
+import { crawlSite, extractPageSnapshotFromHtml, inspectRepo } from "../../../../packages/collectors/src/index.js";
+import { fetchAnalyticsSignals, fetchSearchConsoleSignals } from "../../../../packages/connectors/src/index.js";
 import { ZodError, z } from "zod";
 
 const AuditTargetRequestSchema = z.object({
@@ -79,6 +86,33 @@ type ValidationError = {
   message: string;
 };
 
+type AuditTargetValidateResult =
+  | {
+      ok: true;
+      normalizedTarget: AuditTarget;
+      warnings: string[];
+    }
+  | {
+      ok: false;
+      errors: ValidationError[];
+    };
+
+type DiscoveryArtifacts = {
+  robotsTxt?: string;
+  sitemapXml?: string;
+  llmsTxt?: string;
+};
+
+type SiteDiscoverResult = {
+  pages: PageSnapshot[];
+  discovery: DiscoveryArtifacts;
+  warnings: string[];
+};
+
+type SignalFetchResult = {
+  signals: ConnectorSignal[];
+};
+
 function errorsFrom(error: ZodError): ValidationError[] {
   return error.issues.map((issue) => ({
     path: issue.path.join("."),
@@ -96,7 +130,7 @@ function defaultDateRange(): { startDate: string; endDate: string } {
   };
 }
 
-export async function handleAuditTargetValidate(input: { target: unknown }) {
+export async function handleAuditTargetValidate(input: { target: unknown }): Promise<AuditTargetValidateResult> {
   try {
     const request = AuditTargetRequestSchema.parse(input);
     const normalizedTarget = parseAuditTarget(request.target);
@@ -116,7 +150,7 @@ export async function handleAuditTargetValidate(input: { target: unknown }) {
   }
 }
 
-export async function handleSiteDiscover(input: { target: unknown }) {
+export async function handleSiteDiscover(input: { target: unknown }): Promise<SiteDiscoverResult> {
   const request = AuditTargetRequestSchema.parse(input);
   const target = parseAuditTarget(request.target);
   if (!target.baseUrl) {
@@ -129,7 +163,7 @@ export async function handleSiteDiscover(input: { target: unknown }) {
   };
 }
 
-export async function handlePageAudit(input: { target: unknown; url?: string; html?: string }) {
+export async function handlePageAudit(input: { target: unknown; url?: string; html?: string }): Promise<SiteAuditResult> {
   const request = PageAuditRequestSchema.parse(input);
   const target = parseAuditTarget(request.target);
   const url = request.url ?? target.baseUrl;
@@ -159,7 +193,7 @@ export async function handlePageAudit(input: { target: unknown; url?: string; ht
   });
 }
 
-export async function handleRepoAudit(input: { target: unknown }) {
+export async function handleRepoAudit(input: { target: unknown }): Promise<SiteAuditResult> {
   const request = AuditTargetRequestSchema.parse(input);
   const target = parseAuditTarget(request.target);
   if (!target.repoPath) {
@@ -182,7 +216,7 @@ export async function handleSearchConsoleFetch(input: {
     dimensions?: string[];
     rowLimit?: number;
   };
-}) {
+}): Promise<SignalFetchResult> {
   const request = SearchConsoleFetchRequestSchema.parse(input);
   return {
     signals: await fetchSearchConsoleSignals(request),
@@ -197,14 +231,14 @@ export async function handleAnalyticsFetch(input: {
     startDate: string;
     endDate: string;
   };
-}) {
+}): Promise<SignalFetchResult> {
   const request = AnalyticsFetchRequestSchema.parse(input);
   return {
     signals: await fetchAnalyticsSignals(request),
   };
 }
 
-export async function handleSiteAudit(input: { target: unknown }) {
+export async function handleSiteAudit(input: { target: unknown }): Promise<SiteAuditResult> {
   const request = AuditTargetRequestSchema.parse(input);
   const target = parseAuditTarget(request.target);
   const connectorSignals = [];
@@ -247,7 +281,7 @@ export async function handleSiteAudit(input: { target: unknown }) {
 export async function handleRemediationPlanGenerate(input: {
   target: unknown;
   findings: unknown[];
-}) {
+}): Promise<RemediationPlan> {
   const request = RemediationRequestSchema.parse(input);
   const target = parseAuditTarget(request.target);
 
