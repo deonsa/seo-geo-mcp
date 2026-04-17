@@ -4,6 +4,7 @@ import { createServer } from "./server.js";
 
 export * from "./server.js";
 export * from "./tools/generate.js";
+export * from "./tools/audit.js";
 
 async function main() {
   const server = createServer();

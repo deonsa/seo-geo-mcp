@@ -20,6 +20,8 @@
   },
   "dependencies": {
     "@deonsa/seo-geo-core": "workspace:*",
+    "@deonsa/seo-geo-collectors": "workspace:*",
+    "@deonsa/seo-geo-connectors": "workspace:*",
     "@modelcontextprotocol/sdk": "^1.17.4",
     "zod": "^4.1.11"
   }

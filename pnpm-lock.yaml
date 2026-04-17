@@ -26,6 +26,12 @@ importers:
 
   apps/mcp-server:
     dependencies:
+      '@deonsa/seo-geo-collectors':
+        specifier: workspace:*
+        version: link:../../packages/collectors
+      '@deonsa/seo-geo-connectors':
+        specifier: workspace:*
+        version: link:../../packages/connectors
       '@deonsa/seo-geo-core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -35,6 +41,18 @@ importers:
       zod:
         specifier: ^4.1.11
         version: 4.3.6
+
+  packages/collectors:
+    dependencies:
+      '@deonsa/seo-geo-core':
+        specifier: workspace:*
+        version: link:../core
+
+  packages/connectors:
+    dependencies:
+      '@deonsa/seo-geo-core':
+        specifier: workspace:*
+        version: link:../core
 
   packages/core:
     dependencies:
