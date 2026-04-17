@@ -15,4 +15,14 @@
 
 `apps/mcp-server` is the orchestration boundary. It validates inputs, calls collectors and connectors, then passes normalized evidence into `packages/core` for scoring and remediation.
 
-`skills/seo-geo-mcp` is the source-of-truth skill copied into global OpenCode skill storage by install scripts.
+`skills/seo-geo-mcp` is the source-of-truth skill copied into global skill storage by install scripts.
+
+Repository-level instruction packages are also checked in for common editor and agent ecosystems:
+
+- `AGENTS.md`
+- `CLAUDE.md`
+- `.github/copilot-instructions.md`
+- `.cursor/rules/seo-geo-mcp.mdc`
+- `.continue/rules/seo-geo-mcp.md`
+
+The packaging wrappers copy the Cursor and Copilot source files into `dist/instructions/` with their expected folder shapes so the generated bundle can be published without rewriting the sources.

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-import type { AuditTarget, PageSnapshot, RepoSnapshot } from "@deonsa/seo-geo-core";
+import type { AuditTarget, PageSnapshot, RepoSnapshot } from "../../core/src/index.js";
 
 function decodeHtml(text: string): string {
   return text
