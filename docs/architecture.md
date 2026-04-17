@@ -1,7 +1,18 @@
 # Architecture
 
-`packages/core` owns the framework-agnostic profile schema and generators.
+`packages/core` owns the framework-agnostic profile schema, audit target schema, normalized finding types, scoring rules, remediation generation, and artifact generators.
 
-`apps/mcp-server` exposes the core through MCP tools.
+`packages/collectors` owns live-site collection and local repo inspection:
+
+- HTML extraction into normalized page snapshots
+- `robots.txt`, `sitemap.xml`, and `llms.txt` discovery
+- framework detection for generic, Next.js, Astro, and static sites
+
+`packages/connectors` owns authenticated external signal ingestion:
+
+- Google Search Console normalization
+- GA4 normalization
+
+`apps/mcp-server` is the orchestration boundary. It validates inputs, calls collectors and connectors, then passes normalized evidence into `packages/core` for scoring and remediation.
 
 `skills/seo-geo-mcp` is the source-of-truth skill copied into global OpenCode skill storage by install scripts.

@@ -1,11 +1,12 @@
 # seo-geo-mcp
 
-`seo-geo-mcp` is a small TypeScript monorepo for generating and validating site SEO/GEO artifacts:
+`seo-geo-mcp` is a TypeScript monorepo for auditing, generating, and remediating SEO/GEO site signals:
 
-- `robots.txt`
-- `sitemap.xml`
-- `llms.txt`
-- site profile validation
+- live site discovery and page extraction
+- local repo inspection for framework-specific SEO/GEO implementation
+- Google Search Console and GA4 signal ingestion
+- shared audit findings, scoring, and remediation planning
+- `robots.txt`, `sitemap.xml`, and `llms.txt` generation from a site profile
 
 It contains:
 
@@ -15,25 +16,33 @@ It contains:
 
 ## What This Repo Is For
 
-Use this repo when you want a consistent, schema-driven way to describe a site and generate public discovery files from that description.
+Use this repo when you want one MCP and one shared core to:
 
-The core idea is simple:
+1. inspect a deployed site
+2. inspect the source repo
+3. enrich the audit with external search/analytics signals
+4. generate fix-ready artifacts and implementation guidance
 
-1. define a site profile
-2. validate and normalize it
-3. generate the discovery artifacts from the same source of truth
+The core still supports schema-driven generation, but the repo is now organized around an audit pipeline:
 
-This keeps site metadata, crawl directives, and `llms.txt` output aligned.
+1. collect evidence
+2. evaluate it with shared SEO/GEO rules
+3. return structured findings, scores, and remediation outputs
 
 ## Packages
 
 ### `packages/core`
 
-Framework-agnostic SEO/GEO utilities.
+Framework-agnostic SEO/GEO schemas, rules, generators, and remediation utilities.
 
 Exports:
 
 - `parseSiteProfile`
+- `parseAuditTarget`
+- `runPageAudit`
+- `runRepoAudit`
+- `runSiteAudit`
+- `generateRemediationPlan`
 - `buildRobotsTxt`
 - `buildSitemapXml`
 - `buildLlmsTxt`
@@ -42,16 +51,42 @@ Exports:
 This package owns:
 
 - the profile schema
+- the audit target schema
+- normalized finding and score types
+- rule evaluation and scoring
 - normalization logic
 - artifact generators
 
+### `packages/collectors`
+
+Collectors for:
+
+- live crawl and artifact discovery
+- HTML metadata extraction into normalized page snapshots
+- repo inspection and framework detection
+
+### `packages/connectors`
+
+Google data connectors for:
+
+- Search Console page/query signals
+- GA4 landing-page signals
+
 ### `apps/mcp-server`
 
-An MCP server that exposes the core generators as tools.
+An MCP server that orchestrates collectors, connectors, and the shared core rules.
 
 Tools:
 
 - `site_profile_validate`
+- `audit_target_validate`
+- `site_discover`
+- `page_audit`
+- `site_audit`
+- `repo_audit`
+- `search_console_fetch`
+- `analytics_fetch`
+- `remediation_plan_generate`
 - `robots_generate`
 - `sitemap_generate`
 - `llms_txt_generate`
@@ -98,44 +133,57 @@ pnpm dev:mcp
 
 ```ts
 import {
+  generateRemediationPlan,
   buildLlmsTxt,
   buildRobotsTxt,
   buildSitemapXml,
+  parseAuditTarget,
   parseSiteProfile,
+  runSiteAudit,
 } from "@deonsa/seo-geo-core";
 
 const profile = parseSiteProfile(inputProfile);
+const target = parseAuditTarget({
+  baseUrl: "https://example.com",
+  desiredProfile: inputProfile,
+});
 
 const robotsTxt = buildRobotsTxt(profile);
 const sitemapXml = buildSitemapXml(profile);
 const llmsTxt = buildLlmsTxt(profile);
+const audit = runSiteAudit({ target, pages: [] });
+const remediation = generateRemediationPlan({ target, findings: audit.findings });
 ```
 
-The core validates the input with Zod, normalizes URLs and paths, and fills in defaults such as route priority.
+The core validates inputs with Zod, normalizes URLs and paths, scores findings by category, and can emit generated artifacts from the desired profile.
 
 ## MCP Tool Flow
 
-The MCP server is designed around the same flow used by the core package:
+The MCP server is designed around this flow:
 
-1. validate a profile
-2. generate the artifact you need
-3. use the generated output as the published version of that page or file
+1. validate an audit target or site profile
+2. discover pages/artifacts from a live site
+3. inspect the repo
+4. fetch external signals
+5. run the combined audit
+6. generate remediation outputs
 
 Typical tool sequence:
 
-1. `site_profile_validate`
-2. `robots_generate`
-3. `sitemap_generate`
-4. `llms_txt_generate`
+1. `audit_target_validate`
+2. `site_discover`
+3. `repo_audit`
+4. `site_audit`
+5. `remediation_plan_generate`
 
 ## Profile Shape
 
 At a high level, a site profile contains:
 
-- `site`: name, base URL, locale, title settings, description, keywords
+- `site`: name, base URL, locale, metadata defaults, alternates, schema defaults, content sections, template groups
 - `organization`: optional organization metadata
 - `search`: optional search configuration
-- `routes`: the pages and content types that should feed discovery output
+- `routes`: the pages and content types that should feed discovery output plus route-level alternates, social metadata, schema intent, template assignment, and content grouping
 - `robots`: robots directives and extra sitemap URLs
 - `llms`: summary, notes, and grouped route sections for `llms.txt`
 
@@ -151,8 +199,10 @@ Important behavior:
 
 ```text
 .
-├── apps/mcp-server       # MCP transport and tool handlers
-├── packages/core         # Schema + generators
+├── apps/mcp-server       # MCP transport and orchestration layer
+├── packages/core         # Schema + rules + generators + remediation
+├── packages/collectors   # Crawl, parsing, and repo inspection
+├── packages/connectors   # External signal ingestion
 ├── skills/seo-geo-mcp    # Skill source copied by install scripts
 ├── scripts               # OpenCode install/uninstall helpers
 └── docs                  # Architecture notes and tool contracts
@@ -182,7 +232,7 @@ The repo does not ship product-specific fixtures anymore; it is intended as a ge
 
 - Keep the package surface stable unless you are deliberately planning a breaking release.
 - Add new profile fields in `packages/core/src/site-profile.ts` first, then cover them with tests.
-- Update the MCP tool handlers in `apps/mcp-server/src/tools/generate.ts` when generator behavior changes.
+- Update `apps/mcp-server/src/tools/audit.ts` and `apps/mcp-server/src/tools/generate.ts` when contracts change.
 - Treat the skill source as documentation for usage behavior, not as product-specific logic.
 
 ## Tests
@@ -190,6 +240,9 @@ The repo does not ship product-specific fixtures anymore; it is intended as a ge
 The repo uses Vitest for unit coverage across:
 
 - profile parsing and normalization
+- audit target parsing, findings, scoring, and remediation planning
+- HTML extraction, crawl behavior, and repo detection
+- Search Console and GA4 signal normalization
 - `robots.txt` generation
 - `sitemap.xml` generation
 - `llms.txt` generation
