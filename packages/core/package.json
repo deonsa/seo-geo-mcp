@@ -1,6 +1,7 @@
 {
   "name": "@deonsa/seo-geo-core",
   "version": "0.1.1",
+  "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./src/index.ts",
